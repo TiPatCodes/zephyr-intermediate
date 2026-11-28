@@ -72,7 +72,7 @@ static void control_fn(void *p1, void *p2, void *p3)
         LOG_INF("[CONTROL] processed seq=%u", event.seq);
 
         /* : Add an application trace event for completion. */
-        sys_trace_named_event("event messg read [done] ", event.seq , event.ready_ms);
+        
 
 
         /* : Define a response-time guarantee. 
@@ -85,6 +85,8 @@ static void control_fn(void *p1, void *p2, void *p3)
         /* : Rate-limit repeated warning messages. */
             LOG_WRN_RATELIMIT("deadline misses count = %u seq = %u latency_ms %u", count, event.seq, latency);
         }
+        
+        sys_trace_named_event("event messg read [done] ", event.seq , latency);
     }
 }
 
