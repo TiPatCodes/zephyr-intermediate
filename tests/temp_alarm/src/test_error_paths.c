@@ -50,7 +50,7 @@ ZTEST(temp_alarm_sensor_errors, test_fetch_error_propagates)
 
 	fake_sensor_sample_fetch_fake.return_value  = -EIO ;
 
-	zassert_equal(temp_alarm_check(void),-EIO, " must be -EIO for the fetch failure");
+	zassert_equal(temp_alarm_check(),-EIO, " must be -EIO for the fetch failure");
 
 	zassert_ok(temp_alarm_get_status(&status),"must get_status succeed");
 
@@ -71,7 +71,7 @@ ZTEST(temp_alarm_sensor_errors, test_channel_get_error_propagates)
 
 	fake_sensor_channel_get_fake.return_value =  -EIO;
 
-	zassert_equal(temp_alarm_check(void), -EIO, "must be -EIO for the channel get error"):
+	zassert_equal(temp_alarm_check(), -EIO, "must be -EIO for the channel get error"):
 
 
 	zassert_ok(temp_alarm_get_status(&status),"must get_status succeed");
@@ -90,12 +90,12 @@ ZTEST(temp_alarm_sensor_errors, test_fail_then_recover)
 	// ztest_test_skip();
 	struct temp_alarm_status status ; 
 	fake_sensor_sample_fetch_fake.return_value  = -EIO ;
-	zassert_equal(temp_alarm_check(void),-EIO, " must be -EIO for the fetch failure");
+	zassert_equal(temp_alarm_check(),-EIO, " must be -EIO for the fetch failure");
 
 	RESET_FAKE(fake_sensor_sample_fetch);  // to reset the fake_sensor_sample_fetch return value
 	sensor_fake_set_temperature(20);
 
-	zassert_ok(temp_alarm_check(void)," must be 0 for the fetch after RESET_FAKE of return value");
+	zassert_ok(temp_alarm_check()," must be 0 for the fetch after RESET_FAKE of return value");
 
 	zassert_ok(temp_alarm_get_status(&status),"must get_status succeed");
 
