@@ -8,8 +8,8 @@
 LOG_MODULE_REGISTER(homework, LOG_LEVEL_INF);
 
 #define STACK_SIZE            2048
-#define CONTROL_PRIORITY         7
-#define MAINTENANCE_PRIORITY     4
+#define CONTROL_PRIORITY         4
+#define MAINTENANCE_PRIORITY     7
 #define EVENT_PERIOD_MS        250
 #define MAINTENANCE_LOAD_US  45000
 #define RESPONSE_TIME_GUARANTEE 10
@@ -71,10 +71,6 @@ static void control_fn(void *p1, void *p2, void *p3)
 
         LOG_INF("[CONTROL] processed seq=%u", event.seq);
 
-        /* : Add an application trace event for completion. */
-        
-
-
         /* : Define a response-time guarantee. 
         the response time guarantee is a measurement of the time guaranteed to be received in message que from put to get
         */
@@ -85,7 +81,9 @@ static void control_fn(void *p1, void *p2, void *p3)
         /* : Rate-limit repeated warning messages. */
             LOG_WRN_RATELIMIT("deadline misses count = %u seq = %u latency_ms %u", count, event.seq, latency);
         }
-        
+
+
+        /* : Add an application trace event for completion. */
         sys_trace_named_event("event messg read [done] ", event.seq , latency);
     }
 }
