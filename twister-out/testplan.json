@@ -4,7 +4,7 @@
         "zephyr_version":"v4.4.0",
         "toolchain":"zephyr/gnu",
         "commit_date":"2026-04-14T14:45:49-05:00",
-        "run_date":"2026-11-29T02:33:35+00:00",
+        "run_date":"2026-11-29T02:57:00+00:00",
         "options":{
             "help":null,
             "zephyr_base":null,
@@ -15,6 +15,13 @@
             ],
             "platform":[
                 "native_sim"
+            ],
+            "enable_coverage":true,
+            "coverage":true,
+            "gcov_tool":"gcov",
+            "coverage_basedir":"app/modules/temp_alarm",
+            "coverage_platform":[
+                "native_sim"
             ]
         }
     },
@@ -24,7 +31,7 @@
             "arch":"posix",
             "platform":"native_sim/native",
             "path":"../../zephyr-intermediate/tests/temp_alarm",
-            "run_id":"3823f6e75f5b00486e062dbd50e9b88e",
+            "run_id":"dc7d76a4be3ef5f8b0a9bdbdf7dbf018",
             "runnable":true,
             "retries":0,
             "toolchain":"host/gnu",
@@ -33,27 +40,7 @@
             "build_time":"0.00",
             "testcases":[
                 {
-                    "identifier":"homework.unit.temp_alarm.temp_alarm_invalid_input.init_threshold_out_of_range",
-                    "status":"None"
-                },
-                {
-                    "identifier":"homework.unit.temp_alarm.temp_alarm_get_status.status_after_init",
-                    "status":"None"
-                },
-                {
-                    "identifier":"homework.unit.temp_alarm.temp_alarm_check.at_threshold",
-                    "status":"None"
-                },
-                {
                     "identifier":"homework.unit.temp_alarm.temp_alarm_check.above_threshold",
-                    "status":"None"
-                },
-                {
-                    "identifier":"homework.unit.temp_alarm.temp_alarm_threshold.new_threshold_clears_alarm",
-                    "status":"None"
-                },
-                {
-                    "identifier":"homework.unit.temp_alarm.temp_alarm_sensor_errors.fetch_error_propagates",
                     "status":"None"
                 },
                 {
@@ -61,7 +48,7 @@
                     "status":"None"
                 },
                 {
-                    "identifier":"homework.unit.temp_alarm.temp_alarm_sensor_errors.channel_get_error_propagates",
+                    "identifier":"homework.unit.temp_alarm.temp_alarm_check.at_threshold",
                     "status":"None"
                 },
                 {
@@ -69,11 +56,7 @@
                     "status":"None"
                 },
                 {
-                    "identifier":"homework.unit.temp_alarm.temp_alarm_invalid_input.get_status_null",
-                    "status":"None"
-                },
-                {
-                    "identifier":"homework.unit.temp_alarm.temp_alarm_invalid_input.set_threshold_out_of_range",
+                    "identifier":"homework.unit.temp_alarm.temp_alarm_sensor_errors.fail_then_recover",
                     "status":"None"
                 },
                 {
@@ -81,7 +64,31 @@
                     "status":"None"
                 },
                 {
-                    "identifier":"homework.unit.temp_alarm.temp_alarm_sensor_errors.fail_then_recover",
+                    "identifier":"homework.unit.temp_alarm.temp_alarm_invalid_input.set_threshold_out_of_range",
+                    "status":"None"
+                },
+                {
+                    "identifier":"homework.unit.temp_alarm.temp_alarm_sensor_errors.channel_get_error_propagates",
+                    "status":"None"
+                },
+                {
+                    "identifier":"homework.unit.temp_alarm.temp_alarm_threshold.new_threshold_clears_alarm",
+                    "status":"None"
+                },
+                {
+                    "identifier":"homework.unit.temp_alarm.temp_alarm_invalid_input.get_status_null",
+                    "status":"None"
+                },
+                {
+                    "identifier":"homework.unit.temp_alarm.temp_alarm_invalid_input.init_threshold_out_of_range",
+                    "status":"None"
+                },
+                {
+                    "identifier":"homework.unit.temp_alarm.temp_alarm_sensor_errors.fetch_error_propagates",
+                    "status":"None"
+                },
+                {
+                    "identifier":"homework.unit.temp_alarm.temp_alarm_get_status.status_after_init",
                     "status":"None"
                 }
             ]
@@ -91,7 +98,7 @@
             "arch":"posix",
             "platform":"native_sim/native",
             "path":"../../zephyr-intermediate/tests/temp_alarm",
-            "run_id":"20223215fdd026316269d8a4390d6e26",
+            "run_id":"9b8294c71c2cf77b330a18c8d6e8b058",
             "runnable":true,
             "retries":0,
             "toolchain":"host/gnu",
@@ -100,27 +107,7 @@
             "build_time":"0.00",
             "testcases":[
                 {
-                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_invalid_input.init_threshold_out_of_range",
-                    "status":"None"
-                },
-                {
-                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_get_status.status_after_init",
-                    "status":"None"
-                },
-                {
-                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_check.at_threshold",
-                    "status":"None"
-                },
-                {
                     "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_check.above_threshold",
-                    "status":"None"
-                },
-                {
-                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_threshold.new_threshold_clears_alarm",
-                    "status":"None"
-                },
-                {
-                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_sensor_errors.fetch_error_propagates",
                     "status":"None"
                 },
                 {
@@ -128,7 +115,7 @@
                     "status":"None"
                 },
                 {
-                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_sensor_errors.channel_get_error_propagates",
+                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_check.at_threshold",
                     "status":"None"
                 },
                 {
@@ -136,11 +123,7 @@
                     "status":"None"
                 },
                 {
-                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_invalid_input.get_status_null",
-                    "status":"None"
-                },
-                {
-                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_invalid_input.set_threshold_out_of_range",
+                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_sensor_errors.fail_then_recover",
                     "status":"None"
                 },
                 {
@@ -148,7 +131,31 @@
                     "status":"None"
                 },
                 {
-                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_sensor_errors.fail_then_recover",
+                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_invalid_input.set_threshold_out_of_range",
+                    "status":"None"
+                },
+                {
+                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_sensor_errors.channel_get_error_propagates",
+                    "status":"None"
+                },
+                {
+                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_threshold.new_threshold_clears_alarm",
+                    "status":"None"
+                },
+                {
+                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_invalid_input.get_status_null",
+                    "status":"None"
+                },
+                {
+                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_invalid_input.init_threshold_out_of_range",
+                    "status":"None"
+                },
+                {
+                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_sensor_errors.fetch_error_propagates",
+                    "status":"None"
+                },
+                {
+                    "identifier":"homework.unit.temp_alarm.ordered.temp_alarm_get_status.status_after_init",
                     "status":"None"
                 }
             ]

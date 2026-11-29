@@ -31,9 +31,12 @@ cmake:
      - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/arc'
      - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts'
   kconfig:
+    extra-user-files:
+     - '/mnt/c/Zephyr_wrk_spc/zephyr-intermediate/twister-out/native_sim_native/host_gnu/zephyr-intermediate/tests/temp_alarm/homework.unit.temp_alarm.ordered/twister/testsuite_extra.conf'
     files:
      - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/boards/native/native_sim/native_sim_defconfig'
      - '/mnt/c/Zephyr_wrk_spc/zephyr-intermediate/tests/temp_alarm/prj.conf'
+     - '/mnt/c/Zephyr_wrk_spc/zephyr-intermediate/twister-out/native_sim_native/host_gnu/zephyr-intermediate/tests/temp_alarm/homework.unit.temp_alarm.ordered/twister/testsuite_extra.conf'
      - '/mnt/c/Zephyr_wrk_spc/zephyr-intermediate/twister-out/native_sim_native/host_gnu/zephyr-intermediate/tests/temp_alarm/homework.unit.temp_alarm.ordered/zephyr/misc/generated/extra_kconfig_options.conf'
     user-files:
      - '/mnt/c/Zephyr_wrk_spc/zephyr-intermediate/tests/temp_alarm/prj.conf'

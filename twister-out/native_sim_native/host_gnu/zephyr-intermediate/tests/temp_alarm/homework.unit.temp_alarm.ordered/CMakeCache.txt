@@ -351,6 +351,9 @@ NSI_DIR:PATH=/mnt/c/Zephyr_wrk_spc/deps/zephyr/scripts/native_simulator
 //Path to a program.
 OPENOCD:FILEPATH=OPENOCD-NOTFOUND
 
+//No help, variable specified on the command line.
+OVERLAY_CONFIG:UNINITIALIZED=/mnt/c/Zephyr_wrk_spc/zephyr-intermediate/twister-out/native_sim_native/host_gnu/zephyr-intermediate/tests/temp_alarm/homework.unit.temp_alarm.ordered/twister/testsuite_extra.conf
+
 //Path to a program.
 PAHOLE:FILEPATH=PAHOLE-NOTFOUND
 
@@ -370,7 +373,7 @@ SOC_FULL_DIR:PATH=/mnt/c/Zephyr_wrk_spc/deps/zephyr/soc/native/inf_clock
 TC_NAME:UNINITIALIZED=homework.unit.temp_alarm.ordered
 
 //No help, variable specified on the command line.
-TC_RUNID:UNINITIALIZED=20223215fdd026316269d8a4390d6e26
+TC_RUNID:UNINITIALIZED=9b8294c71c2cf77b330a18c8d6e8b058
 
 //True if toolchain supports libstdc++
 TOOLCHAIN_HAS_GLIBCXX:BOOL=ON
