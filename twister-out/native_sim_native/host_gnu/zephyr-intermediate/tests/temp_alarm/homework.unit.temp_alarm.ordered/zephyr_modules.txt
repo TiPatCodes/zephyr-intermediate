@@ -1,0 +1,2 @@
+"cmsis_6":"/mnt/c/Zephyr_wrk_spc/deps/modules/hal/cmsis_6":"${ZEPHYR_CMSIS_6_CMAKE_DIR}"
+"hal_stm32":"/mnt/c/Zephyr_wrk_spc/deps/modules/hal/stm32":"/mnt/c/Zephyr_wrk_spc/deps/modules/hal/stm32"

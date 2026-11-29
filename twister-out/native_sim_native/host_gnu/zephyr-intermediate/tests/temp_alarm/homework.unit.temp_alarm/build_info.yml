@@ -1,0 +1,46 @@
+cmake:
+  application:
+    configuration-dir: '/mnt/c/Zephyr_wrk_spc/zephyr-intermediate/tests/temp_alarm'
+    source-dir: '/mnt/c/Zephyr_wrk_spc/zephyr-intermediate/tests/temp_alarm'
+  board:
+    name: 'native_sim'
+    path:
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/boards/native/native_sim'
+    qualifiers: 'native'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/bindings'
+    files:
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/boards/native/native_sim/native_sim.dts'
+    include-dirs:
+     - '/mnt/c/Zephyr_wrk_spc/deps/modules/hal/stm32/dts'
+     - '/mnt/c/Zephyr_wrk_spc/zephyr-intermediate/tests/temp_alarm/include'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/include'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/include/zephyr'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/common'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/vendor'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/rx'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/x86'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/xtensa'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/sparc'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/riscv'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/posix'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/arm64'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/arm'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts/arc'
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/dts'
+  kconfig:
+    files:
+     - '/mnt/c/Zephyr_wrk_spc/deps/zephyr/boards/native/native_sim/native_sim_defconfig'
+     - '/mnt/c/Zephyr_wrk_spc/zephyr-intermediate/tests/temp_alarm/prj.conf'
+     - '/mnt/c/Zephyr_wrk_spc/zephyr-intermediate/twister-out/native_sim_native/host_gnu/zephyr-intermediate/tests/temp_alarm/homework.unit.temp_alarm/zephyr/misc/generated/extra_kconfig_options.conf'
+    user-files:
+     - '/mnt/c/Zephyr_wrk_spc/zephyr-intermediate/tests/temp_alarm/prj.conf'
+  toolchain:
+    name: 'host'
+    path: ''
+  zephyr:
+    version: '4.4.0'
+    zephyr-base: '/mnt/c/Zephyr_wrk_spc/deps/zephyr'
+version: '0.1.0'

@@ -9,6 +9,7 @@
  *   west twister -T tests/temp_alarm -p native_sim
  */
 
+#include <asm-generic/errno-base.h>
 #include <errno.h>
 #include <zephyr/fff.h>
 #include <zephyr/ztest.h>
@@ -48,7 +49,7 @@ ZTEST(temp_alarm_sensor_errors, test_fetch_error_propagates)
 	// ztest_test_skip();
 	struct temp_alarm_status status ; 
 
-	fake_sensor_sample_fetch_fake.return_value  = -EIO ;
+	fake_sensor_sample_fetch_fake.return_val  = -EIO ;
 
 	zassert_equal(temp_alarm_check(),-EIO, " must be -EIO for the fetch failure");
 
@@ -69,9 +70,9 @@ ZTEST(temp_alarm_sensor_errors, test_channel_get_error_propagates)
 	RESET_FAKE(fake_sensor_channel_get) ;  // to remove the custome fake of fake_sensor_channel_get
 	struct temp_alarm_status status ; 
 
-	fake_sensor_channel_get_fake.return_value =  -EIO;
+	fake_sensor_channel_get_fake.return_val =  -EIO;
 
-	zassert_equal(temp_alarm_check(), -EIO, "must be -EIO for the channel get error"):
+	zassert_equal(temp_alarm_check(), -EIO, "must be -EIO for the channel get error");
 
 
 	zassert_ok(temp_alarm_get_status(&status),"must get_status succeed");
@@ -89,7 +90,7 @@ ZTEST(temp_alarm_sensor_errors, test_fail_then_recover)
 	 */
 	// ztest_test_skip();
 	struct temp_alarm_status status ; 
-	fake_sensor_sample_fetch_fake.return_value  = -EIO ;
+	fake_sensor_sample_fetch_fake.return_val  = -EIO ;
 	zassert_equal(temp_alarm_check(),-EIO, " must be -EIO for the fetch failure");
 
 	RESET_FAKE(fake_sensor_sample_fetch);  // to reset the fake_sensor_sample_fetch return value
@@ -133,7 +134,7 @@ ZTEST(temp_alarm_invalid_input, test_init_without_device)
 	 */
 	// ztest_test_skip();
 
-	zassert_equal(temp_alarm_init(NULL,30),-EINVAL, "init must be NULL");
+	zassert_equal(temp_alarm_init(NULL,30),-ENODEV, "init must be NULL");
 
 }
 
