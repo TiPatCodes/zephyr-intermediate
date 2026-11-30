@@ -12,7 +12,7 @@ LOG_MODULE_REGISTER(homework, LOG_LEVEL_INF);
 #define MAINTENANCE_PRIORITY     7
 #define EVENT_PERIOD_MS        250
 #define MAINTENANCE_LOAD_US  45000
-#define RESPONSE_TIME_GUARANTEE 10
+#define DEADLINE_MISS_MS   10
 
 struct control_event {
     uint32_t seq;
@@ -46,7 +46,7 @@ static void event_timer_expiry(struct k_timer *timer)
     /* Both threads become ready when the timer interrupt returns. */
     k_sem_give(&maintenance_start);
 
-    /* TODO: Add an application trace event for this sequence. */
+    /*Add an application trace event for this sequence. */
     sys_trace_named_event("event messg put [start]", event.seq , event.ready_ms);
 }
 
@@ -72,11 +72,17 @@ static void control_fn(void *p1, void *p2, void *p3)
         LOG_INF("[CONTROL] processed seq=%u", event.seq);
 
         /* : Define a response-time guarantee. 
-        the response time guarantee is a measurement of the time guaranteed to be received in message que from put to get
+        response time = waiting + scheduler delay + execution time
+        we can get the final response time guarantee from start and end events timestamps from trace report
         */
         uint32_t latency =  k_uptime_get_32() -  event.ready_ms ;
+        /* 
+        Latency is  the "start latency" from timer expiry message put event to control_fn getting message event 
+        i.e waiting time + schedule delay part of the total response time.
+        */
+
         /* : Measure latency and count every deadline miss. */
-        if ( latency > RESPONSE_TIME_GUARANTEE){
+        if ( latency > DEADLINE_MISS_MS){
             count ++;
         /* : Rate-limit repeated warning messages. */
             LOG_WRN_RATELIMIT("deadline misses count = %u seq = %u latency_ms %u", count, event.seq, latency);
