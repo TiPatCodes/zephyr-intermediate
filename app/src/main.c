@@ -47,7 +47,7 @@ static void event_timer_expiry(struct k_timer *timer)
     k_sem_give(&maintenance_start);
 
     /*Add an application trace event for this sequence. */
-    sys_trace_named_event("event messg put [start]", event.seq , event.ready_ms);
+    sys_trace_named_event("event messg put [start]", event.seq , k_msgq_num_used_get(&control_queue));
 }
 
 K_TIMER_DEFINE(event_timer, event_timer_expiry, NULL);
@@ -71,7 +71,7 @@ static void control_fn(void *p1, void *p2, void *p3)
         LOG_INF("[CONTROL] processed seq=%u", event.seq);
 
         /* : Add an application trace event for completion. */
-        sys_trace_named_event("event messg read [done] ", event.seq , latency);
+        sys_trace_named_event("event messg read [done] ", event.seq , k_msgq_num_used_get(&control_queue));
 
         /* : Define a response-time guarantee. 
         response time = waiting + scheduler delay + execution time
