@@ -157,5 +157,18 @@ ZTEST(temp_alarm_invalid_input, test_set_threshold_out_of_range)
 	// ztest_test_skip();
 	zassert_equal(temp_alarm_set_threshold(-1),-EINVAL,"Must be -EINVAL because threshold for -1");
 	zassert_equal(temp_alarm_set_threshold(101),-EINVAL,"Must be -EINVAL because threshold for 101");
+
+	// to verify that the threshold is still DEFUALT_THRESHOLD = 30
+	struct temp_alarm_status status;
+	sensor_fake_set_temperature (31);
+	zassert_ok(temp_alarm_check(),"must pass the temp_alarm_check");
+	zassert_ok(temp_alarm_get_status(&status), "get _status must succeed");
+	zassert_true(status.is_alarming, "is_alarming must be TRUE because threshold is 30 and current temp is %d",status.last_temp);
+
+
+	sensor_fake_set_temperature (30);
+	zassert_ok(temp_alarm_check(),"must pass the temp_alarm_check");
+	zassert_ok(temp_alarm_get_status(&status), "get _status must succeed");
+	zassert_false(status.is_alarming, "is_alarming must be FALSE because threshold is 30 and current temp is %d",status.last_temp);
 	
 }
