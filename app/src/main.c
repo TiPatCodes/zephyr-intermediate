@@ -68,29 +68,29 @@ static void control_fn(void *p1, void *p2, void *p3)
             LOG_ERR("[CONTROL] receive failed: %d", ret);
             continue;
         }
-
         LOG_INF("[CONTROL] processed seq=%u", event.seq);
+
+        /* : Add an application trace event for completion. */
+        sys_trace_named_event("event messg read [done] ", event.seq , latency);
 
         /* : Define a response-time guarantee. 
         response time = waiting + scheduler delay + execution time
-        we can get the final response time guarantee from start and end events timestamps from trace report
-        */
-        uint32_t latency =  k_uptime_get_32() -  event.ready_ms ;
-        /* 
+        we can get the final response time guarantee from 
+        start and end events timestamps from trace report
+
+
         Latency is  the "start latency" from timer expiry message put event to control_fn getting message event 
         i.e waiting time + schedule delay part of the total response time.
         */
 
         /* : Measure latency and count every deadline miss. */
+        uint32_t latency =  k_uptime_get_32() -  event.ready_ms ;
+
         if ( latency > DEADLINE_MISS_MS){
             count ++;
         /* : Rate-limit repeated warning messages. */
             LOG_WRN_RATELIMIT("deadline misses count = %u seq = %u latency_ms %u", count, event.seq, latency);
         }
-
-
-        /* : Add an application trace event for completion. */
-        sys_trace_named_event("event messg read [done] ", event.seq , latency);
     }
 }
 
