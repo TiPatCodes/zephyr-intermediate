@@ -70,13 +70,12 @@ static void control_fn(void *p1, void *p2, void *p3)
         }
         LOG_INF("[CONTROL] processed seq=%u", event.seq);
 
-        /* : Add an application trace event for completion. */
-        sys_trace_named_event("event messg read [done] ", event.seq , k_msgq_num_used_get(&control_queue));
+        
 
         /* : Define a response-time guarantee. 
         response time = waiting + scheduler delay + execution time
         we can get the final response time guarantee from 
-        start and end events timestamps from trace report
+        [start] and [done] events timestamps from trace report
 
 
         Latency is  the "start latency" from timer expiry message put event to control_fn getting message event 
@@ -91,6 +90,9 @@ static void control_fn(void *p1, void *p2, void *p3)
         /* : Rate-limit repeated warning messages. */
             LOG_WRN_RATELIMIT("deadline misses count = %u seq = %u latency_ms %u", count, event.seq, latency);
         }
+
+        /* : Add an application trace event for completion. */
+        sys_trace_named_event("event messg read [done] ", event.seq , latency);
     }
 }
 
