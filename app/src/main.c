@@ -8,11 +8,11 @@
 LOG_MODULE_REGISTER(homework, LOG_LEVEL_INF);
 
 #define STACK_SIZE            2048
-#define CONTROL_PRIORITY         4
-#define MAINTENANCE_PRIORITY     7
+#define CONTROL_PRIORITY         7
+#define MAINTENANCE_PRIORITY     4
 #define EVENT_PERIOD_MS        250
 #define MAINTENANCE_LOAD_US  45000
-#define DEADLINE_MISS_MS   10
+#define DEADLINE_MISS_MS        10
 
 struct control_event {
     uint32_t seq;
