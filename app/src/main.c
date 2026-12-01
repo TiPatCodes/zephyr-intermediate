@@ -8,8 +8,8 @@
 LOG_MODULE_REGISTER(homework, LOG_LEVEL_INF);
 
 #define STACK_SIZE            2048
-#define CONTROL_PRIORITY         7
-#define MAINTENANCE_PRIORITY     4
+#define CONTROL_PRIORITY         4
+#define MAINTENANCE_PRIORITY     7
 #define EVENT_PERIOD_MS        250
 #define MAINTENANCE_LOAD_US  45000
 #define DEADLINE_MISS_MS        10
@@ -77,9 +77,20 @@ static void control_fn(void *p1, void *p2, void *p3)
         we can get the final response time guarantee from 
         [start] and [done] events timestamps from trace report
 
-
         Latency is  the "start latency" from timer expiry message put event to control_fn getting message event 
         i.e waiting time + schedule delay part of the total response time.
+        */
+
+        /* Fix reasoning.
+        >>  As per the "traceout.txt in datab" directory
+            Having the priority of control thread as 7 and maintenance thread as 4, the control thread is getting delayed by the maintenance thread which is running at a lower priority.
+            This is because the maintenance thread is taking a long time to complete its work (45ms) and is preventing the control thread from running in a timely manner.
+            Also based on the timestamp in the traceoutput  the "Response time (difference between [start] and [done])"
+            is exactly 45ms which is also the time taken by the maintenance thread to complete its work. 
+
+        >>  Based on traceout.txt in the dataa directory.
+            After inversing the priorities of the control and maintenance threads, the control thread is able to run in a timely manner 
+            and the response time is reduced 0ms  which is within the required 10ms deadline.
         */
 
         /* : Measure latency and count every deadline miss. */
